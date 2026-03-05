@@ -1,0 +1,42 @@
+name: Build App
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+
+jobs:
+  build:
+    name: Build on ${{ matrix.platform }}
+    runs-on: ${{ matrix.runner }}
+    strategy:
+      matrix:
+        include:
+          - platform: Windows
+            runner: windows-latest
+          - platform: macOS
+            runner: macos-latest
+          - platform: Linux
+            runner: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install Briefcase
+        run: pip install briefcase
+
+      - name: Build App
+        run: |
+          briefcase create ${{ matrix.platform }} --no-input
+          briefcase build ${{ matrix.platform }} --no-input
+          briefcase package ${{ matrix.platform }} --no-input
+
+      - name: Upload Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: App-${{ matrix.platform }}
+          path: build/*/native/*
