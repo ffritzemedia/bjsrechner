@@ -1,10 +1,8 @@
-name: Build App
-
+name: Linux Build
 on:
   push:
-    branches:
-      - main
-  pull_request:
+    branches: [ main ]
+  workflow_dispatch: # Ermöglicht manuelles Starten (siehe unten)
 
 jobs:
   build:
