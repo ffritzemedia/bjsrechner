@@ -31,4 +31,4 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: Windows-Installer
-          path: windows/*.msi # Pfad zum fertigen Installer
+          path: dist/*.msi # Pfad zum fertigen Installer
