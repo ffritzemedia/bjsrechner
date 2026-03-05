@@ -18,4 +18,4 @@ jobs:
 
       - name: Build and Package
         # Nutzt xvfb für GUI-Komponenten und das System-Python
-        run: xvfb-run briefcase package linux --no-sign --no-input
+        run: xvfb-run briefcase package linux --no-input
