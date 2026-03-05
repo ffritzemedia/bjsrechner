@@ -24,7 +24,8 @@ jobs:
           python -m pip install briefcase
 
       - name: Windows App erstellen
-        run: briefcase package windows msi --no-input
+        # 'app' ist das Format, '-p msi' erzeugt den Installer
+        run: briefcase package windows app -p msi --no-input
 
       - name: Installer hochladen (Artefakt)
         uses: actions/upload-artifact@v4
