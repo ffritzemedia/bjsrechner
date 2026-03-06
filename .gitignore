@@ -51,6 +51,8 @@ var/
 .installed.cfg
 *.egg
 icons/
+tests/
+logs/
 
 # IntelliJ Idea family of suites
 .idea
